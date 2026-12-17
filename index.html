@@ -126,16 +126,25 @@ async function runOnlineSearch(){
  try{
   let results=[];
   if(cat==='Buch'||cat==='Hörbuch'){
-   // Primary provider: Google Books. Fallback: Open Library.
-   try {
-    const url='https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(q)+'&maxResults=12&printType=books';
-    const response=await fetch(url,{headers:{'Accept':'application/json'}});
-    if(!response.ok) throw new Error('Google Books HTTP '+response.status);
-    const data=await response.json();
-    results=(data.items||[]).map(v=>{const i=v.volumeInfo||{};return {title:i.title||'Ohne Titel',creator:(i.authors||[]).join(', '),year:(i.publishedDate||'').slice(0,4),cover:(i.imageLinks?.thumbnail||i.imageLinks?.smallThumbnail||'').replace('http://','https://'),category:cat}});
-   } catch(googleError) { console.warn('Google Books nicht erreichbar, Open Library wird versucht:',googleError); }
+   // German-language books first; fallback stays available for less common titles.
+   if(cat==='Hörbuch'){
+    try {
+     const audioUrl='https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&entity=audiobook&limit=12&country=de&lang=de_de';
+     const audioResponse=await fetch(audioUrl);
+     if(audioResponse.ok){const audioData=await audioResponse.json();results=(audioData.results||[]).map(v=>({title:v.collectionName||v.trackName||'Ohne Titel',creator:v.artistName||v.authorName||'',year:(v.releaseDate||'').slice(0,4),cover:(v.artworkUrl100||'').replace('100x100','600x600'),category:cat}));}
+    } catch(e){console.warn('Apple Hörbuchsuche nicht erreichbar:',e);}
+   }
    if(!results.length){
-    const url='https://openlibrary.org/search.json?q='+encodeURIComponent(q)+'&limit=12';
+    try {
+     const url='https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(q)+'&maxResults=20&printType=books&langRestrict=de&country=DE';
+     const response=await fetch(url,{headers:{'Accept':'application/json'}});
+     if(!response.ok) throw new Error('Google Books HTTP '+response.status);
+     const data=await response.json();
+     results=(data.items||[]).map(v=>{const i=v.volumeInfo||{};return {title:i.title||'Ohne Titel',creator:(i.authors||[]).join(', '),year:(i.publishedDate||'').slice(0,4),cover:(i.imageLinks?.thumbnail||i.imageLinks?.smallThumbnail||'').replace('http://','https://'),category:cat,language:i.language||''}}).filter(v=>!v.language||v.language==='de');
+    } catch(googleError) { console.warn('Google Books nicht erreichbar:',googleError); }
+   }
+   if(!results.length){
+    const url='https://openlibrary.org/search.json?q='+encodeURIComponent(q)+'&language=ger&limit=20';
     const response=await fetch(url,{headers:{'Accept':'application/json'}});
     if(!response.ok) throw new Error('Open Library HTTP '+response.status);
     const data=await response.json();
@@ -145,13 +154,13 @@ async function runOnlineSearch(){
    const data=await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q)).then(r=>{if(!r.ok)throw Error();return r.json()});
    results=data.slice(0,12).map(v=>({title:v.show?.name||'Ohne Titel',creator:v.show?.network?.name||v.show?.webChannel?.name||'',year:(v.show?.premiered||'').slice(0,4),cover:v.show?.image?.medium||v.show?.image?.original||'',category:cat}));
   }else{
-   const data=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&entity=movie&limit=12&country=de').then(r=>{if(!r.ok)throw Error();return r.json()});
-   results=(data.results||[]).map(v=>({title:v.trackName||'Ohne Titel',creator:v.artistName||'',year:(v.releaseDate||'').slice(0,4),cover:(v.artworkUrl100||'').replace('100x100','600x600'),category:cat}));
+   const data=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&entity=movie&limit=20&country=de&lang=de_de').then(r=>{if(!r.ok)throw Error();return r.json()});
+   results=(data.results||[]).slice(0,12).map(v=>({title:v.trackName||'Ohne Titel',creator:v.artistName||'',year:(v.releaseDate||'').slice(0,4),cover:(v.artworkUrl100||'').replace('100x100','600x600'),category:cat}));
   }
   searchHits=results;
   if(!results.length){out.innerHTML='<p class="muted">Nichts gefunden. Versuche einen anderen Suchbegriff oder füge den Eintrag manuell hinzu.</p>';return}
   out.innerHTML=results.map((v,i)=>`<div class="searchResult"><div class="searchThumb">${v.cover?`<img src="${esc(v.cover)}" alt="" onerror="this.remove()">`:'✦'}</div><div class="info"><b>${esc(v.title)}</b><small>${esc(v.creator)} ${v.year?'· '+esc(v.year):''}</small></div><button class="btn" type="button" onclick="pickSearchResult(${i})">＋</button></div>`).join('');
- }catch(err){console.error('Online-Suche fehlgeschlagen:',err);out.innerHTML='<p class="muted">Die Buchsuche ist gerade nicht erreichbar. Bitte versuche es später erneut oder füge den Eintrag manuell hinzu.</p>'}
+ }catch(err){console.error('Online-Suche fehlgeschlagen:',err);out.innerHTML='<p class="muted">Die Online-Suche ist gerade nicht erreichbar. Bitte versuche es später erneut oder füge den Eintrag manuell hinzu.</p>'}
 }
 
 function openNew(){$('entryForm').reset();$('editId').value='';$('modalTitle').textContent='Neue Geschichte hinzufügen';$('dlg').showModal()}
