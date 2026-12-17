@@ -1,0 +1,9 @@
+{
+  "name": "My little library",
+  "short_name": "My Library",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07162d",
+  "theme_color": "#07162d",
+  "description": "Deine cozy private Medienbibliothek"
+}

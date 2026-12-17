@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071a35"><link rel="manifest" href="manifest.webmanifest">
+<title>My little library</title>
+<style>
+:root{--bg:#07162d;--panel:#102746;--panel2:#173557;--ink:#f7f0e5;--muted:#a9b8cb;--gold:#e9bd73;--line:#294665;--blue:#8eb8df}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#23466d 0,#0a1d38 42%,#061329 100%);color:var(--ink);font:15px system-ui,sans-serif;min-height:100vh}
+header{padding:24px 18px 20px;text-align:center;background:linear-gradient(#07162ddd,#07162d88);border-bottom:1px solid #28415e}
+.logo{font:italic 34px Georgia,serif;color:#f8e8cb;text-shadow:0 0 18px #e9bd7355}.tag{font-size:10px;letter-spacing:2px;color:#b9c9dd;margin-top:5px}
+.wrap{max-width:980px;margin:auto;padding:16px 16px 90px}.hero{height:140px;border-radius:20px;border:1px solid #34516e;background:linear-gradient(90deg,#0b203d,#17395b99),url('') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;margin:2px 0 16px;position:relative;overflow:hidden}
+.hero:before{content:"✦      ·       ✧       ·     ✦";position:absolute;inset:12px;color:#f3ca84;letter-spacing:20px;font-size:16px;opacity:.8}.heroText{position:relative;font:italic 20px Georgia;color:#f9e9cf;text-shadow:0 2px 10px #000}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#102746d9;border:1px solid var(--line);border-radius:14px;padding:12px}.stat b{font:24px Georgia;display:block;color:var(--gold)}.stat span{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;padding:16px 0 12px}.tab{border:1px solid var(--line);background:#102746;color:var(--ink);padding:9px 13px;border-radius:30px;white-space:nowrap}.tab.active{background:#e8bd79;color:#13243a;border-color:#e8bd79;font-weight:700}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:5px 0 12px}.btn{border:0;border-radius:11px;padding:10px 13px;background:#e8bd79;color:#172941;font-weight:700}.btn.alt{background:#173557;color:#f8e9d1;border:1px solid #355574}
+input,select,textarea{width:100%;border:1px solid #35516e;border-radius:10px;padding:10px;background:#0b203a;color:var(--ink);font:inherit}.filters{display:grid;grid-template-columns:1fr 140px;gap:8px;margin-bottom:15px}
+.sectionHead{display:flex;justify-content:space-between;align-items:end;margin:15px 0 9px}.sectionHead h2{font:23px Georgia;margin:0;color:#f6e5c7}.sectionHead small{color:var(--muted)}
+.shelf{background:linear-gradient(180deg,#0d213b,#152f4c);border:1px solid #2c4968;border-radius:16px;padding:14px 12px 0;margin:10px 0 18px;box-shadow:inset 0 1px #ffffff0b}
+.shelfItems{display:flex;align-items:end;gap:10px;overflow-x:auto;padding:8px 4px 0;min-height:170px}
+.book{width:82px;min-width:82px;height:135px;border-radius:5px 8px 8px 5px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 6px;color:#fff4db;font:13px Georgia;box-shadow:4px 4px 8px #0008;cursor:pointer;border-left:5px solid #ffffff35;background:linear-gradient(135deg,#385e7c,#162c49)}
+.book:nth-child(4n+2){background:linear-gradient(135deg,#7c5c58,#382b3d)}.book:nth-child(4n+3){background:linear-gradient(135deg,#a17b4c,#51402e)}.book:nth-child(4n){background:linear-gradient(135deg,#476d69,#203d43)}
+.book img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:4px;opacity:.85}.book span{z-index:1;text-shadow:0 1px 5px #000}
+.wood{height:12px;background:linear-gradient(#9b714d,#563c2c);border-radius:2px;box-shadow:0 5px 10px #0008;margin:0 -12px}
+.movieRow{display:flex;gap:12px;overflow-x:auto;padding:8px 2px 15px}
+.dvd{width:112px;min-width:112px;cursor:pointer}.dvdCover{height:150px;border-radius:5px 9px 9px 5px;border:1px solid #7890a8;background:linear-gradient(145deg,#294b6b,#0b1c34);box-shadow:4px 5px 9px #0008;position:relative;display:flex;align-items:end;padding:9px;overflow:hidden}.dvdCover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}.dvdCover span{position:relative;font:14px Georgia;text-shadow:0 2px 6px #000}.dvd small{display:block;color:var(--muted);font-size:11px;margin:6px 2px}
+.seriesGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.series{cursor:pointer;border:1px solid #294968;background:#102746;border-radius:13px;overflow:hidden}.seriesArt{height:105px;background:linear-gradient(135deg,#385b7b,#111f39);display:flex;align-items:center;justify-content:center;font:italic 22px Georgia;color:#f7e4c4;position:relative}.seriesArt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}.seriesArt span{position:relative;text-shadow:0 2px 6px #000}.seriesInfo{padding:9px 11px}.seriesInfo b{display:block}.seriesInfo small{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.card{background:#102746;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:10px}.poster{width:65px;height:90px;flex-shrink:0;background:#203d5c;border-radius:6px;overflow:hidden;display:grid;place-items:center;color:var(--gold)}.poster img{width:100%;height:100%;object-fit:cover}.detail{min-width:0;flex:1}.type{font-size:10px;letter-spacing:1px;color:var(--gold);text-transform:uppercase}.title{font-weight:700;margin:3px 0}.muted{font-size:11px;color:var(--muted)}.stars{color:var(--gold);margin:4px 0}.chip{display:inline-block;background:#1a3b5d;border-radius:20px;padding:4px 7px;font-size:10px;margin:3px 3px 0 0}
+dialog{border:1px solid #49617c;border-radius:20px;background:#0c203a;color:var(--ink);width:min(520px,calc(100% - 24px));padding:0}dialog::backdrop{background:#020a17c9}.modal{padding:19px}.modal h2{font:24px Georgia;margin:0 0 14px;color:#f6dfb8}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:8px}.field label{font-size:11px;color:var(--muted)}.wide{grid-column:1/-1}.foot{display:flex;justify-content:end;gap:8px;margin-top:12px}.empty{text-align:center;padding:28px 10px;color:var(--muted);border:1px dashed #34516e;border-radius:15px}.empty b{display:block;color:#f4dfbb;font:20px Georgia;margin-bottom:5px}.footer{text-align:center;color:#8da2ba;font-size:10px;margin:25px 0}
+@media(max-width:500px){.logo{font-size:29px}.seriesGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.seriesArt{height:90px}.book{width:72px;min-width:72px;height:124px}.filters{grid-template-columns:1fr 120px}}
+
+.detailHero{display:flex;gap:15px;align-items:flex-start;margin:14px 0}
+.detailCover{width:112px;height:158px;flex-shrink:0;border-radius:9px;overflow:hidden;background:linear-gradient(145deg,#345b7e,#101f39);display:grid;place-items:center;color:#f0c77f;font:26px Georgia;box-shadow:0 8px 18px #0007}
+.detailCover img{width:100%;height:100%;object-fit:cover}.detailTitle{font:26px Georgia;color:#f7e5c7;margin:4px 0 7px}
+.detailSection{border-top:1px solid #294665;padding-top:12px;margin-top:12px}
+.detailActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+
+
+.searchResult{display:flex;gap:11px;padding:10px 0;border-top:1px solid #294665;align-items:center}
+.searchThumb{width:55px;height:76px;flex-shrink:0;border-radius:5px;background:#1a3858;overflow:hidden;display:grid;place-items:center;color:#e8bd79}
+.searchThumb img{width:100%;height:100%;object-fit:cover}.searchResult .info{min-width:0;flex:1}
+.searchResult b{display:block;font-size:14px}.searchResult small{color:#a9b8cb;font-size:11px}
+
+</style></head>
+<body>
+<header><div class="logo">My little library ✦</div><div class="tag">DEINE PRIVATE MEDIENWELT</div></header>
+<main class="wrap">
+<div class="hero"><div class="heroText">„Man sieht nur mit dem Herzen gut.“<br><small style="font:12px system-ui;color:#d7c8b3">Ein gemütlicher Ort für all deine Geschichten</small></div></div>
+<div class="stats"><div class="stat"><b id="count">0</b><span>Einträge</span></div><div class="stat"><b id="favs">0</b><span>Favoriten</span></div><div class="stat"><b id="avg">–</b><span>Ø Bewertung</span></div></div>
+<nav class="tabs" id="tabs"><button class="tab active" data-cat="Alle">Alles</button><button class="tab" data-cat="Buch">📚 Bücherregal</button><button class="tab" data-cat="Hörbuch">🎧 Hörbücher</button><button class="tab" data-cat="Film">🎬 Filmsammlung</button><button class="tab" data-cat="Serie">📺 Serien</button><button class="tab" data-cat="Favoriten">♥ Favoriten</button></nav>
+<div class="toolbar"><button class="btn" id="add">＋ Manuell hinzufügen</button><button class="btn alt" id="onlineSearch">⌕ Online suchen</button><button class="btn alt" id="export">Exportieren</button><button class="btn alt" id="import">Import</button><input id="file" type="file" accept="application/json" hidden></div>
+<div class="filters"><input id="search" placeholder="⌕ In deiner Sammlung suchen …"><select id="statusFilter"><option value="">Alle Status</option><option>Möchte ich</option><option>In Bearbeitung</option><option>Abgeschlossen</option><option>Abgebrochen</option></select></div>
+<div id="content"></div><div class="footer">Privat auf diesem Gerät gespeichert · Exportiere regelmäßig ein Backup.</div>
+</main>
+<dialog id="searchDlg"><div class="modal">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2>Geschichte finden ✦</h2><button class="btn alt" type="button" onclick="document.getElementById('searchDlg').close()">Schließen ✕</button></div>
+<p class="muted">Suche nach Büchern, Hörbüchern, Filmen oder Serien und übernimm passende Angaben.</p>
+<div class="formgrid"><div class="field"><label>Medienart</label><select id="searchCategory"><option>Buch</option><option>Hörbuch</option><option>Film</option><option>Serie</option></select></div>
+<div class="field"><label>Suchbegriff</label><input id="onlineQuery" placeholder="z. B. Der kleine Prinz"></div></div>
+<button class="btn" id="runSearch" type="button">Suchen</button><div id="searchResults" style="margin-top:14px"></div>
+</div></dialog>
+<dialog id="detailDlg"><div class="modal" id="detailBody"></div></dialog>
+<dialog id="dlg"><form class="modal" id="entryForm"><h2 id="modalTitle">Neue Geschichte hinzufügen</h2><input type="hidden" id="editId"><div class="formgrid">
+<div class="field"><label>Titel *</label><input id="title" required maxlength="120"></div><div class="field"><label>Art</label><select id="category"><option>Buch</option><option>Hörbuch</option><option>Film</option><option>Serie</option></select></div>
+<div class="field"><label>Autor / Regie / Sprecher</label><input id="creator"></div><div class="field"><label>Erscheinungsjahr</label><input id="year" type="number" min="0" max="2100"></div>
+<div class="field"><label>Status</label><select id="status"><option>Möchte ich</option><option>In Bearbeitung</option><option>Abgeschlossen</option><option>Abgebrochen</option></select></div><div class="field"><label>Bewertung</label><select id="rating"><option value="0">Noch nicht bewertet</option><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></div>
+<div class="field wide"><label>Cover-Bild-URL (optional)</label><input id="cover" type="url" placeholder="https://…"></div><div class="field wide"><label>Deine Meinung / Notizen</label><textarea id="notes" rows="3"></textarea></div><div class="field wide"><label><input id="favorite" type="checkbox" style="width:auto"> Zu meinen Favoriten hinzufügen</label></div>
+</div><p class="muted">Deine Einträge bleiben lokal in diesem Browser. Die Cloud-Synchronisierung kommt in einer späteren Version.</p><div class="foot"><button type="button" class="btn alt" id="cancel">Abbrechen</button><button class="btn">Speichern</button></div></form></dialog>
+<script>
+const KEY='mll_v2';let entries=JSON.parse(localStorage.getItem(KEY)||'[]'),active='Alle';const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
+function tile(x,kind){let cover=x.cover?`<img src="${esc(x.cover)}" alt="" onerror="this.remove()">`:'';if(kind==='book')return `<div class="book" onclick="showDetail('${x.id}')">${cover}<span>${esc(x.title)}</span></div>`;
+if(kind==='dvd')return `<div class="dvd" onclick="showDetail('${x.id}')"><div class="dvdCover">${cover}<span>${esc(x.title)}</span></div><small>${x.rating?'★'.repeat(x.rating):'Noch unbewertet'} · ${esc(x.status)}</small></div>`;
+return `<div class="series" onclick="showDetail('${x.id}')"><div class="seriesArt">${cover}<span>${esc(x.title)}</span></div><div class="seriesInfo"><b>${esc(x.title)}</b><small>${esc(x.creator||'')} · ${esc(x.status)}</small><div class="stars">${x.rating?'★'.repeat(x.rating)+'☆'.repeat(5-x.rating):'Noch unbewertet'}</div></div></div>`}
+function render(){
+$('count').textContent=entries.length;$('favs').textContent=entries.filter(x=>x.favorite).length;let r=entries.filter(x=>x.rating);$('avg').textContent=r.length?(r.reduce((a,x)=>a+x.rating,0)/r.length).toFixed(1).replace('.',','):'–';
+let q=$('search').value.toLowerCase(),st=$('statusFilter').value;let shown=entries.filter(x=>(active==='Alle'||(active==='Favoriten'?x.favorite:x.category===active))&&(!st||x.status===st)&&[x.title,x.creator,x.notes].join(' ').toLowerCase().includes(q));
+let books=shown.filter(x=>x.category==='Buch'),audio=shown.filter(x=>x.category==='Hörbuch'),films=shown.filter(x=>x.category==='Film'),series=shown.filter(x=>x.category==='Serie');
+let html='';
+if((active==='Alle'||active==='Buch')&&books.length)html+=`<div class="sectionHead"><h2>Dein Bücherregal</h2><small>${books.length} Bücher</small></div><div class="shelf"><div class="shelfItems">${books.map(x=>tile(x,'book')).join('')}</div><div class="wood"></div></div>`;
+if((active==='Alle'||active==='Hörbuch')&&audio.length)html+=`<div class="sectionHead"><h2>Zum Zuhören</h2><small>${audio.length} Hörbücher</small></div><div class="cards">${audio.map(x=>card(x)).join('')}</div>`;
+if((active==='Alle'||active==='Film')&&films.length)html+=`<div class="sectionHead"><h2>Deine Filmsammlung</h2><small>${films.length} Filme</small></div><div class="movieRow">${films.map(x=>tile(x,'dvd')).join('')}</div>`;
+if((active==='Alle'||active==='Serie')&&series.length)html+=`<div class="sectionHead"><h2>Weiter streamen</h2><small>${series.length} Serien</small></div><div class="seriesGrid">${series.map(x=>tile(x,'series')).join('')}</div>`;
+if(active==='Favoriten'){html=shown.length?`<div class="sectionHead"><h2>Deine Lieblingsgeschichten</h2></div><div class="cards">${shown.map(x=>card(x)).join('')}</div>`:''}
+if(active==='Buch'&&!books.length||active==='Hörbuch'&&!audio.length||active==='Film'&&!films.length||active==='Serie'&&!series.length||active==='Favoriten'&&!shown.length||active==='Alle'&&!shown.length)html+='<div class="empty"><b>Hier warten noch Geschichten auf dich ✦</b>Füge deinen ersten Eintrag hinzu und fülle dein Regal.</div>';
+$('content').innerHTML=html;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.cat===active));
+}
+
+function showDetail(id){
+ const x=entries.find(e=>e.id===id);if(!x)return;
+ const stars=x.rating?'★'.repeat(x.rating)+'☆'.repeat(5-x.rating):'Noch nicht bewertet';
+ const art=x.cover?`<img src="${esc(x.cover)}" alt="" onerror="this.remove()">`:'✦';
+ $('detailBody').innerHTML=`
+ <div style="display:flex;justify-content:space-between;align-items:center"><span class="type">${esc(x.category)}</span><button class="btn alt" onclick="$('detailDlg').close()">Schließen ✕</button></div>
+ <div class="detailHero"><div class="detailCover">${art}</div><div style="min-width:0"><div class="detailTitle">${esc(x.title)}</div><div class="muted">${esc(x.creator||'')}</div><div class="muted">${esc(x.year||'')}</div><div class="stars" style="font-size:17px">${stars}</div><span class="chip">${esc(x.status)}</span>${x.favorite?'<span class="chip">♥ Favorit</span>':''}</div></div>
+ <div class="detailSection"><div class="type">Deine Gedanken</div><p style="white-space:pre-wrap;line-height:1.55">${esc(x.notes||'Hier ist noch Platz für deine persönliche Rezension, Lieblingsmomente und Gedanken.')}</p></div>
+ <div class="detailSection"><div class="type">Deine Sammlung</div><div class="muted">Dieser Eintrag gehört zu deiner privaten ${esc(x.category==='Buch'?'Büchersammlung':x.category==='Hörbuch'?'Hörbuchsammlung':x.category==='Film'?'Filmsammlung':'Seriensammlung')}.</div></div>
+ <div class="detailActions"><button class="btn" onclick="editEntry('${x.id}');$('detailDlg').close()">Eintrag bearbeiten</button><button class="btn alt" onclick="toggleFav('${x.id}');showDetail('${x.id}')">${x.favorite?'♥ Aus Favoriten':'♡ Zu Favoriten'}</button></div>`;
+ $('detailDlg').showModal();
+}
+
+function card(x){return `<article class="card"><div class="poster">${x.cover?`<img src="${esc(x.cover)}" onerror="this.remove()">`:'✦'}</div><div class="detail"><div class="type">${esc(x.category)}</div><div class="title">${esc(x.title)}</div><div class="muted">${esc(x.creator)} ${x.year?'· '+esc(x.year):''}</div><div class="stars">${x.rating?'★'.repeat(x.rating)+'☆'.repeat(5-x.rating):'Noch unbewertet'}</div><span class="chip">${esc(x.status)}</span><span class="chip" onclick="toggleFav('${x.id}')">${x.favorite?'♥ Favorit':'♡ Merken'}</span><span class="chip" onclick="removeEntry('${x.id}')">Löschen</span><span class="chip" onclick="showDetail('${x.id}')">Bearbeiten</span></div></article>`}
+
+let searchHits=[];
+function openSearch(){
+ $('searchDlg').showModal();$('searchResults').innerHTML='';$('onlineQuery').value='';
+ $('searchCategory').value='Buch';$('onlineQuery').focus();
+}
+function pickSearchResult(index){
+ const item=searchHits[index];if(!item)return;
+ $('searchDlg').close();openNew();
+ $('title').value=item.title||'';$('category').value=item.category||$('searchCategory').value;
+ $('creator').value=item.creator||'';$('year').value=item.year||'';
+ $('cover').value=item.cover||'';$('status').value='Möchte ich';
+ $('rating').value='0';$('notes').value='';
+}
+async function runOnlineSearch(){
+ const cat=$('searchCategory').value,q=$('onlineQuery').value.trim(),out=$('searchResults');
+ if(!q){out.innerHTML='<p class="muted">Bitte gib zuerst einen Suchbegriff ein.</p>';return}
+ out.innerHTML='<p class="muted">Suche läuft …</p>';
+ try{
+  let results=[];
+  if(cat==='Buch'||cat==='Hörbuch'){
+   const data=await fetch('https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(q)+'&maxResults=12&printType=books').then(r=>{if(!r.ok)throw Error();return r.json()});
+   results=(data.items||[]).map(v=>{const i=v.volumeInfo||{};return {title:i.title||'Ohne Titel',creator:(i.authors||[]).join(', '),year:(i.publishedDate||'').slice(0,4),cover:(i.imageLinks?.thumbnail||i.imageLinks?.smallThumbnail||'').replace('http://','https://'),category:cat}});
+  }else if(cat==='Serie'){
+   const data=await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q)).then(r=>{if(!r.ok)throw Error();return r.json()});
+   results=data.slice(0,12).map(v=>({title:v.show?.name||'Ohne Titel',creator:v.show?.network?.name||v.show?.webChannel?.name||'',year:(v.show?.premiered||'').slice(0,4),cover:v.show?.image?.medium||v.show?.image?.original||'',category:cat}));
+  }else{
+   const data=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&entity=movie&limit=12&country=de').then(r=>{if(!r.ok)throw Error();return r.json()});
+   results=(data.results||[]).map(v=>({title:v.trackName||'Ohne Titel',creator:v.artistName||'',year:(v.releaseDate||'').slice(0,4),cover:(v.artworkUrl100||'').replace('100x100','600x600'),category:cat}));
+  }
+  searchHits=results;
+  if(!results.length){out.innerHTML='<p class="muted">Nichts gefunden. Versuche einen anderen Suchbegriff oder füge den Eintrag manuell hinzu.</p>';return}
+  out.innerHTML=results.map((v,i)=>`<div class="searchResult"><div class="searchThumb">${v.cover?`<img src="${esc(v.cover)}" alt="" onerror="this.remove()">`:'✦'}</div><div class="info"><b>${esc(v.title)}</b><small>${esc(v.creator)} ${v.year?'· '+esc(v.year):''}</small></div><button class="btn" type="button" onclick="pickSearchResult(${i})">＋</button></div>`).join('');
+ }catch(err){out.innerHTML='<p class="muted">Online-Suche gerade nicht erreichbar. Prüfe deine Verbindung oder füge den Eintrag manuell hinzu.</p>'}
+}
+
+function openNew(){$('entryForm').reset();$('editId').value='';$('modalTitle').textContent='Neue Geschichte hinzufügen';$('dlg').showModal()}
+function editEntry(id){let x=entries.find(e=>e.id===id);if(!x)return;openNew();$('modalTitle').textContent='Eintrag bearbeiten';$('editId').value=id;['title','category','creator','year','status','rating','cover','notes'].forEach(k=>$(k).value=x[k]??(k==='rating'?0:''));$('favorite').checked=!!x.favorite}
+function toggleFav(id){let x=entries.find(e=>e.id===id);x.favorite=!x.favorite;save()}
+function removeEntry(id){if(confirm('Eintrag löschen?')){entries=entries.filter(e=>e.id!==id);save()}}
+$('add').onclick=openNew;$('onlineSearch').onclick=openSearch;$('runSearch').onclick=runOnlineSearch;$('onlineQuery').addEventListener('keydown',e=>{if(e.key==='Enter')runOnlineSearch()});$('cancel').onclick=()=>$('dlg').close();$('entryForm').onsubmit=e=>{e.preventDefault();let id=$('editId').value,old=entries.find(x=>x.id===id),x={id:id||crypto.randomUUID(),title:$('title').value.trim(),category:$('category').value,creator:$('creator').value.trim(),year:$('year').value,status:$('status').value,rating:+$('rating').value,cover:$('cover').value.trim(),notes:$('notes').value.trim(),favorite:$('favorite').checked};if(old)Object.assign(old,x);else entries.unshift(x);save();$('dlg').close()};
+$('tabs').onclick=e=>{let b=e.target.closest('[data-cat]');if(b){active=b.dataset.cat;render()}};$('search').oninput=render;$('statusFilter').onchange=render;
+$('export').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(entries,null,2)],{type:'application/json'}));a.href=u;a.download='my-little-library-backup.json';a.click();URL.revokeObjectURL(u)};
+$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(Array.isArray(d)&&confirm('Import ersetzt deine Sammlung. Fortfahren?')){entries=d;save()}}catch{alert('Datei konnte nicht gelesen werden')}e.target.value=''};render();
+</script></body></html>
