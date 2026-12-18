@@ -141,7 +141,7 @@ async function runOnlineSearch(){
  out.innerHTML='<p class="muted">Suche in mehreren Katalogen …</p>';
  try{
   let results=[];
-  if(cat==='Buch'||cat==='Hörbuch'){
+  if(cat==='Buch'){
    const digits=q.replace(/[\s-]/g,'');
    const isIsbn=/^(?:\d{9}[\dXx]|\d{13})$/.test(digits);
    const googleQueries=isIsbn?['isbn:'+digits,q]:[q,'intitle:'+q,'inauthor:'+q];
@@ -157,10 +157,16 @@ async function runOnlineSearch(){
    });
    const settled=await Promise.allSettled([...googleTasks,...openTasks]);
    for(const x of settled)if(x.status==='fulfilled')results.push(...x.value);
-   if(cat==='Hörbuch'){
-    try{const u='https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&entity=audiobook&limit=20&country=de&lang=de_de';const r=await fetch(u);if(r.ok){const d=await r.json();results.push(...(d.results||[]).map(v=>({title:v.collectionName||v.trackName||'Ohne Titel',creator:v.artistName||v.authorName||'',year:(v.releaseDate||'').slice(0,4),cover:(v.artworkUrl100||'').replace('100x100','600x600'),category:cat,source:'Apple Books'})));}}catch(e){console.warn('Hörbuchsuche:',e)}
-   }
    const seen=new Set();results=results.filter(v=>{const k=(v.title+'|'+v.creator).toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,30);
+  }else if(cat==='Hörbuch'){
+   // Only audiobook catalog results here: never mix in print books from Google Books/Open Library.
+   try{
+    const u='https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&entity=audiobook&limit=40&country=de&lang=de_de';
+    const r=await fetch(u);if(!r.ok)throw Error('Apple audiobook HTTP '+r.status);
+    const d=await r.json();
+    results=(d.results||[]).map(v=>({title:v.collectionName||v.trackName||'Ohne Titel',creator:v.artistName||v.authorName||'',year:(v.releaseDate||'').slice(0,4),cover:(v.artworkUrl100||'').replace('100x100','600x600'),category:cat,source:'Apple Hörbuchkatalog',duration:v.trackTimeMillis?Math.round(v.trackTimeMillis/60000)+' Min.':''}));
+   }catch(e){console.warn('Hörbuchsuche:',e)}
+  }
   }else if(cat==='Serie'){
    const data=await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q)).then(r=>{if(!r.ok)throw Error();return r.json()});
    results=data.slice(0,20).map(v=>({title:v.show?.name||'Ohne Titel',creator:v.show?.network?.name||v.show?.webChannel?.name||'',year:(v.show?.premiered||'').slice(0,4),cover:v.show?.image?.medium||v.show?.image?.original||'',category:cat}));
@@ -170,7 +176,7 @@ async function runOnlineSearch(){
   }
   searchHits=results;
   if(!results.length){out.innerHTML='<p class="muted">Nichts gefunden. Probiere Titel, Autor oder ISBN (ISBN-10/ISBN-13). Die Suche nutzt mehrere Kataloge, kann aber nicht jedes jemals veröffentlichte Werk garantieren.</p>';return}
-  out.innerHTML=results.map((v,i)=>`<div class="searchResult"><div class="searchThumb">${v.cover?`<img src="${esc(v.cover)}" alt="" onerror="this.remove()">`:'✦'}</div><div class="info"><b>${esc(v.title)}</b><small>${esc(v.creator)} ${v.year?'· '+esc(v.year):''}${v.isbn?' · ISBN: '+esc(v.isbn):''}${v.source?' · '+esc(v.source):''}</small></div><button class="btn" type="button" onclick="pickSearchResult(${i})">＋</button></div>`).join('');
+  out.innerHTML=(cat==='Hörbuch'?'<p class="muted">Audible-Katalog direkt öffnen: <a target="_blank" rel="noopener" href="https://www.audible.de/search?keywords='+encodeURIComponent(q)+'" style="color:#e8bd79">Bei Audible Deutschland suchen ↗</a></p>':'')+results.map((v,i)=>`<div class="searchResult"><div class="searchThumb">${v.cover?`<img src="${esc(v.cover)}" alt="" onerror="this.remove()">`:'✦'}</div><div class="info"><b>${esc(v.title)}</b><small>${esc(v.creator)} ${v.year?'· '+esc(v.year):''}${v.isbn?' · ISBN: '+esc(v.isbn):''}${v.duration?' · '+esc(v.duration):''}${v.source?' · '+esc(v.source):''}</small></div><button class="btn" type="button" onclick="pickSearchResult(${i})">＋</button></div>`).join('');
  }catch(err){console.error('Online-Suche fehlgeschlagen:',err);out.innerHTML='<p class="muted">Die Online-Suche ist gerade nicht erreichbar. Bitte versuche es später erneut oder füge den Eintrag manuell hinzu.</p>'}
 }
 function openNew(){$('entryForm').reset();$('editId').value='';$('modalTitle').textContent='Neue Geschichte hinzufügen';updateStatusOptions();$('dlg').showModal()}

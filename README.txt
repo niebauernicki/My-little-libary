@@ -1,5 +1,2 @@
-My little library – Version 10
-
-Vier eigene Hauptbereiche in der unteren Navigation: Bücherregal, Streamingdienst, Mediaplayer und DVD-Regal. Lokale Speicherung bleibt unverändert.
-
-Update: index.html im bestehenden GitHub-Repository ersetzen. Manifest und Icons beibehalten.
+My little library – Version 11
+Hörbuchsuche ist jetzt getrennt von der Buchsuche: normale Buchtreffer werden nicht mehr in der Hörbuchkategorie angezeigt. Apple Books liefert verfügbare Hörbuchtreffer; zusätzlich gibt es einen direkten Link zur Audible-Deutschland-Suche. Audible-Ergebnisse werden nicht automatisch importiert, da Audible keine verlässlich dokumentierte öffentliche Katalog-API bereitstellt.
