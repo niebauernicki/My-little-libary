@@ -166,7 +166,6 @@ async function runOnlineSearch(){
     const d=await r.json();
     results=(d.results||[]).map(v=>({title:v.collectionName||v.trackName||'Ohne Titel',creator:v.artistName||v.authorName||'',year:(v.releaseDate||'').slice(0,4),cover:(v.artworkUrl100||'').replace('100x100','600x600'),category:cat,source:'Apple Hörbuchkatalog',duration:v.trackTimeMillis?Math.round(v.trackTimeMillis/60000)+' Min.':''}));
    }catch(e){console.warn('Hörbuchsuche:',e)}
-  }
   }else if(cat==='Serie'){
    const data=await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q)).then(r=>{if(!r.ok)throw Error();return r.json()});
    results=data.slice(0,20).map(v=>({title:v.show?.name||'Ohne Titel',creator:v.show?.network?.name||v.show?.webChannel?.name||'',year:(v.show?.premiered||'').slice(0,4),cover:v.show?.image?.medium||v.show?.image?.original||'',category:cat}));
